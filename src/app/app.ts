@@ -25,7 +25,10 @@ export class App {
 
   constructor(){
     
-    
+    const savedCart = localStorage.getItem('cart');
+    if(savedCart){
+      this.cartItem.set(JSON.parse(savedCart));
+    }
 
     effect(() => {
       const savedData = JSON.stringify(this.cartItem());
