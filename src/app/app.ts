@@ -1,8 +1,7 @@
 import { Component, signal, computed, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './navbar/navbar';
-import { Products, Product } from './services/products';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Products, Product, CartItem } from './services/products';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -12,41 +11,56 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.css',
 })
 export class App {
-  title = signal('Angular-Lesson');
 
-  productsService = inject(Products)
-  products = toSignal(this.productsService.getProducts(), { initialValue: []});
+
+  productsService = inject(Products);
+  cartItem = this.productsService.cartItem;
+  products = this.productsService.products;
+  
   searchQuery = signal('');
-  filteredProducts = computed(()=>{
+  filteredProducts = computed(() => {
     const searchText = this.searchQuery().trim().toLowerCase();
     return this.products().filter((p) => p.title.toLowerCase().includes(searchText));
-  })
+  });
 
 
-  cartItem = signal<Product[]>([]);
-  cartCount = computed(() => this.cartItem().length);
-
-  constructor(){
-    
+  constructor() {
     const savedCart = localStorage.getItem('cart');
-    if(savedCart){
-      this.cartItem.set(JSON.parse(savedCart));
+    if (savedCart) {
+      const savedItems = JSON.parse(savedCart) as CartItem[];
+      const mergedItems = new Map<number, CartItem>();
+
+      for (const item of savedItems) {
+        const existing = mergedItems.get(item.id);
+        const quantity = item.quantity ?? 1;
+        mergedItems.set(
+          item.id,
+          existing
+            ? { ...existing, quantity: existing.quantity + quantity }
+            : { ...item, quantity },
+        );
+      }
+
+      this.cartItem.set([...mergedItems.values()]);
     }
 
     effect(() => {
       const savedData = JSON.stringify(this.cartItem());
       localStorage.setItem('cart', savedData);
-    })
-   
-  }
-  
-  addToCart(product: Product){
-    const exist = this.products().find((p) => p.id === product.id);
-    if(exist){
-      this.cartItem.update((cart) => [...cart, exist]);
-
-    }
+    });
   }
 
-  
+  addToCart(product: Product) {
+    this.cartItem.update((cart) => {
+      const exists = cart.some((item) => item.id === product.id);
+
+      if (!exists) {
+        return [...cart, { ...product, quantity: 1 }];
+      }
+
+      return cart.map((item) =>
+        item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+      );
+    });
+  }
 }
