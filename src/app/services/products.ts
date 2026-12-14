@@ -1,16 +1,27 @@
 import { Injectable, computed, inject, signal} from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 export interface Product {
-  id: number,
-  title: string,
-  price: number,
-  description: string,
-  category: string,
-  image: string,
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  price: number;
+  discountPercentage: number;
+  rating: number;
+  stock: number;
+  tags: string[];
+  brand: string;
+  thumbnail: string;
+  images: string[];
 }
-
+export interface ProductResponse {
+  products: Product[];
+  total: number;
+  skip: number;
+  limit: number;
+}
 export interface CartItem extends Product {
   quantity: number;
 }
@@ -22,13 +33,11 @@ export interface CartItem extends Product {
 export class Products {
   
   private http = inject(HttpClient);
-  products = toSignal(this.getProducts(), { initialValue: [] });
+  products = httpResource<ProductResponse>(() => "https://dummyjson.com/products");
   
   cartItem = signal<CartItem[]>([]);
   cartCount = computed(() => this.cartItem().length);
 
-  getProducts(){
-    return this.http.get<Product[]>('https://fakestoreapi.com/products');
-  }
+  
 
 }

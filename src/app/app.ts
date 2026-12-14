@@ -19,9 +19,10 @@ export class App {
   
   searchQuery = signal('');
   filteredProducts = computed(() => {
-    const searchText = this.searchQuery().trim().toLowerCase();
-    return this.products().filter((p) => p.title.toLowerCase().includes(searchText));
-  });
+  const list = this.products.value()?.products ?? [];
+  const searchText = this.searchQuery().trim().toLowerCase();
+  return list.filter((p) => p.title.toLowerCase().includes(searchText));
+});
 
 
   constructor() {
