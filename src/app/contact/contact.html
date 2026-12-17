@@ -1,0 +1,98 @@
+<div class="bg-white text-gray-900">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <!-- Left: Contact Info -->
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">
+              Contact Us
+            </p>
+            <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+              Get in touch
+            </h1>
+            <p class="mt-4 text-gray-600 leading-relaxed">
+              Have a question about an order, a product, or shipping? Send us a
+              message and we'll get back to you as soon as possible.
+            </p>
+
+            <div class="mt-8 space-y-4 text-sm text-gray-600">
+              <div>
+                <p class="font-semibold text-gray-900">Email</p>
+                <p>support&#64;yourstore.com</p>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Phone</p>
+                <p>+855 12 345 678</p>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Location</p>
+                <p>Phnom Penh, Cambodia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <form
+            (ngSubmit)="onSubmit()"
+            class="bg-gray-50 p-6 sm:p-8 rounded-xl ring-1 ring-gray-200 space-y-5"
+          >
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-900">
+                Full Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                [(ngModel)]="name"
+                placeholder="Your name"
+                class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-900">
+                Email Address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                [(ngModel)]="email"
+                placeholder="you&#64;example.com"
+                class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-900">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                [(ngModel)]="message"
+                placeholder="How can we help you?"
+                class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-md bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-700 transition-colors"
+            >
+              Send Message
+            </button>
+
+            @if (submitted()) {
+              <p class="text-sm font-medium text-green-700 text-center">
+                Message sent! We'll get back to you soon.
+              </p>
+            }
+          </form>
+        </div>
+      </section>
+    </div>

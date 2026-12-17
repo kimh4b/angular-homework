@@ -1,10 +1,10 @@
 import { Component, signal, input, computed, inject } from '@angular/core';
 import { LucideShoppingBag } from '@lucide/angular';
-import { CartItem } from '../services/products';
+import { RouterLink } from '@angular/router';
 import { Products } from '../services/products';
 @Component({
   selector: 'app-navbar',
-  imports: [LucideShoppingBag],
+  imports: [LucideShoppingBag, RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
