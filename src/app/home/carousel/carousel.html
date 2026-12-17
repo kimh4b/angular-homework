@@ -1,0 +1,51 @@
+<!-- Outer wrapper: matches your search box, product grid, and footer -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- Inner frame: handles clipping, rounded corners, shadow, and positioning -->
+  <div class="relative w-full overflow-hidden rounded-xl shadow-lg">
+    <!-- Slides Wrapper -->
+    <div
+      class="flex transition-transform duration-500 ease-in-out"
+      [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'"
+    >
+      @for (slide of slides; track slide.src) {
+        <div class="w-full flex-shrink-0">
+          <img
+            [src]="slide.src"
+            [alt]="slide.alt"
+            class="w-full h-64 sm:h-80 object-cover"
+          />
+        </div>
+      }
+    </div>
+
+    <!-- Previous Button -->
+    <button
+      (click)="moveSlide(-1)"
+      class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition"
+      aria-label="Previous slide"
+    >
+      &#10094;
+    </button>
+
+    <!-- Next Button -->
+    <button
+      (click)="moveSlide(1)"
+      class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition"
+      aria-label="Next slide"
+    >
+      &#10095;
+    </button>
+
+    <!-- Dot Indicators -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+      @for (slide of slides; track slide.src; let i = $index) {
+        <button
+          (click)="goToSlide(i)"
+          class="w-2.5 h-2.5 rounded-full transition"
+          [class]="currentIndex() === i ? 'bg-white' : 'bg-white/50'"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+        ></button>
+      }
+    </div>
+  </div>
+</div>
