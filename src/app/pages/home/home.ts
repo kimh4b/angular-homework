@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Carousel } from './carousel/carousel';
-import { ProductCard } from '../product-card/product-card';
+import { ProductCard } from '../../products/product-card/product-card';
 
 @Component({
   selector: 'app-home',

@@ -20,7 +20,8 @@
     } @else {
       @for (p of filteredProducts(); track p.id) {
         <article
-          class="flex flex-col w-full group relative overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-gray-200 transition-shadow hover:shadow-lg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-600"
+          class="flex flex-col w-full group relative overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-gray-200 transition-shadow hover:shadow-lg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-600 cursor-pointer"
+          (click)="goToProductDetail(p.id)";
         >
           <div class="relative bg-gray-100">
             <img alt="" [src]="p.thumbnail" class="aspect-4/3 w-full object-cover" />
@@ -56,9 +57,9 @@
           <div class="flex flex-1 flex-col p-4">
             <div class="flex items-start justify-between gap-3">
               <h3 class="text-sm font-medium text-gray-900">
-                <a href="#" class="after:absolute after:inset-0 focus-visible:outline-none">{{
+                <span class="after:absolute after:inset-0 focus-visible:outline-none">{{
                   p.title
-                }}</a>
+                }}</span>
               </h3>
               <p class="text-sm font-semibold text-gray-900">${{ p.price }}</p>
             </div>

@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { CartItem, Product, Products } from '../services/products';
+import { CartItem, Product, Products } from '../../services/products';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-card',
@@ -10,8 +11,10 @@ import { FormsModule } from '@angular/forms';
 })
 export class ProductCard {
   productsService = inject(Products);
+  private router = inject(Router);
   cartItem = this.productsService.cartItem;
   products = this.productsService.products;
+
 
   searchQuery = signal('');
   filteredProducts = computed(() => {
@@ -59,4 +62,9 @@ export class ProductCard {
       );
     });
   }
+
+  goToProductDetail(productId: number){
+    this.router.navigate(['/product-list', productId]);
+  }
+  
 }
