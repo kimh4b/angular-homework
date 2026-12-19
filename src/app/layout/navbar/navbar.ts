@@ -1,4 +1,4 @@
-import { Component, signal, input, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { LucideShoppingBag } from '@lucide/angular';
 import { RouterLink } from '@angular/router';
 import { Products } from '../../services/products';

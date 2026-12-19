@@ -21,7 +21,7 @@
       @for (p of filteredProducts(); track p.id) {
         <article
           class="flex flex-col w-full group relative overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-gray-200 transition-shadow hover:shadow-lg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-indigo-600 cursor-pointer"
-          (click)="goToProductDetail(p.id)";
+          (click)="goToProductDetail(p.id)"
         >
           <div class="relative bg-gray-100">
             <img alt="" [src]="p.thumbnail" class="aspect-4/3 w-full object-cover" />
@@ -69,7 +69,7 @@
             <button
               type="button"
               data-bag
-              (click)="addToCart(p)"
+              (click)="addToCart(p, $event)"
               class="relative z-10 mt-auto pt-4 w-full"
             >
               <span class="block w-full rounded-md bg-gray-900 px-3 py-2.5 text-sm font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-default disabled:bg-green-700">

@@ -1,6 +1,6 @@
-import { Injectable, computed, inject, signal} from '@angular/core';
-import { HttpClient, httpResource } from '@angular/common/http';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Injectable, computed, effect, signal} from '@angular/core';
+import { httpResource } from '@angular/common/http';
+
 
 export interface Product {
   id: number;
@@ -31,13 +31,53 @@ export interface CartItem extends Product {
 })
 
 export class Products {
-  
-  private http = inject(HttpClient);
+
   products = httpResource<ProductResponse>(() => "https://dummyjson.com/products");
   
   cartItem = signal<CartItem[]>([]);
-  cartCount = computed(() => this.cartItem().length);
+  cartCount = computed(() =>
+    this.cartItem().reduce((total, item) => total + item.quantity, 0),
+  );
 
+  constructor() {
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+      const savedItems = JSON.parse(savedCart) as CartItem[];
+      const mergedItems = new Map<number, CartItem>();
+
+      for (const item of savedItems) {
+        const existing = mergedItems.get(item.id);
+        const quantity = item.quantity ?? 1;
+        mergedItems.set(
+          item.id,
+          existing
+            ? { ...existing, quantity: existing.quantity + quantity }
+            : { ...item, quantity },
+        );
+      }
+
+      this.cartItem.set([...mergedItems.values()]);
+    }
+
+    effect(() => {
+      const savedData = JSON.stringify(this.cartItem());
+      localStorage.setItem('cart', savedData);
+    });
+  }
   
+  addToCart(product: Product, event?: Event) {
+    event?.stopPropagation();
+    this.cartItem.update((cart) => {
+      const exists = cart.some((item) => item.id === product.id);
+
+      if (!exists) {
+        return [...cart, { ...product, quantity: 1 }];
+      }
+
+      return cart.map((item) =>
+        item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+      );
+    });
+  }
 
 }
