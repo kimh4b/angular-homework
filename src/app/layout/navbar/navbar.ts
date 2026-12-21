@@ -1,6 +1,6 @@
 import { Component, signal, computed, inject } from '@angular/core';
 import { LucideShoppingBag } from '@lucide/angular';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Products } from '../../services/products';
 @Component({
   selector: 'app-navbar',
@@ -11,6 +11,7 @@ import { Products } from '../../services/products';
 export class Navbar {
 
   private productService = inject(Products);
+  private router = inject(Router);
   isSideBarOpen = signal(false);
   cartItem = this.productService.cartItem;
   cartCount = computed(() =>
@@ -28,6 +29,11 @@ export class Navbar {
       this.isSideBarOpen.set(false);
     }
   }
+
+  goToLogin(){
+    this.router.navigate(['/login']);
+  }
+
 
 
 
