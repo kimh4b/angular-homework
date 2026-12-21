@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Product, Products } from '../../services/products';
+import { Product, Products } from '../../../../services/products';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 

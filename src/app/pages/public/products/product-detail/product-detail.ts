@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { httpResource } from '@angular/common/http';
-import { Product, Products } from '../../services/products';
+import { Product, Products } from '../../../../services/products';
 
 @Component({
   selector: 'app-product-detail',
