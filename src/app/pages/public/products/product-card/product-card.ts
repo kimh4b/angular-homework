@@ -26,9 +26,6 @@ export class ProductCard {
     this.productsService.addToCart(product, event);
   }
   
-
-
-
   goToProductDetail(productId: number){
     this.router.navigate(['/product-list', productId]);
   }

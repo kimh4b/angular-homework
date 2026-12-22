@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import { Component, inject} from '@angular/core';
+import { ReactiveFormsModule, NonNullableFormBuilder} from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -9,15 +10,21 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 })
 export class Login {
 
+ private fb = inject(NonNullableFormBuilder);
+private authService = inject(Auth);
 
-  userForm = new FormGroup({
-    username: new FormControl(''),
-    email: new FormControl(''),
-    password: new FormControl(''),
-  })
+ userForm = this.fb.group({
+  username: '',
+  email: '',
+  password: '',
+ })
 
   submitForm() {
-  console.log(this.userForm.value);
+
+  this.authService.login();
+   console.log('Logged in:', this.authService.isLoggedIn());
+  console.log('Admin:', this.authService.isAdmin());
+
    this.userForm.reset();
 }
 
