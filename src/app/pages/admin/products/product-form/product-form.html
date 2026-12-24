@@ -1,0 +1,129 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  class="bg-white rounded-xl shadow-xs ring-1 ring-gray-200 p-6 space-y-5 max-w-2xl"
+>
+  <!-- Title -->
+  <div>
+    <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      placeholder="e.g. Mens Cotton Jacket"
+      class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+    />
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      <p class="mt-1 text-xs text-red-600">Title is required (at least 3 characters).</p>
+    }
+  </div>
+
+  <!-- Price & Category -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="price" class="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
+      <input
+        id="price"
+        type="number"
+        step="0.01"
+        formControlName="price"
+        class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+      />
+      @if (form.controls.price.touched && form.controls.price.invalid) {
+        <p class="mt-1 text-xs text-red-600">Enter a valid price greater than 0.</p>
+      }
+    </div>
+
+    <div>
+      <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+      <select
+        id="category"
+        formControlName="category"
+        class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+      >
+        <option value="" disabled>Select a category</option>
+        <option value="men's clothing">Men's Clothing</option>
+        <option value="women's clothing">Women's Clothing</option>
+        <option value="jewelery">Jewelery</option>
+        <option value="electronics">Electronics</option>
+      </select>
+      @if (form.controls.category.touched && form.controls.category.invalid) {
+        <p class="mt-1 text-xs text-red-600">Category is required.</p>
+      }
+    </div>
+  </div>
+
+  <!-- Image URL -->
+  <div>
+    <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
+    <input
+      id="image"
+      type="url"
+      formControlName="image"
+      placeholder="https://..."
+      class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+    />
+    @if (form.controls.image.touched && form.controls.image.invalid) {
+      <p class="mt-1 text-xs text-red-600">Image URL is required.</p>
+    }
+    @if (form.controls.image.value) {
+      <img
+        [src]="form.controls.image.value"
+        alt="Preview"
+        class="mt-3 size-24 rounded-lg object-contain bg-gray-100 p-2 ring-1 ring-gray-200"
+      />
+    }
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+    <textarea
+      id="description"
+      rows="4"
+      formControlName="description"
+      placeholder="Product description..."
+      class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+    ></textarea>
+    @if (form.controls.description.touched && form.controls.description.invalid) {
+      <p class="mt-1 text-xs text-red-600">Description is required.</p>
+    }
+  </div>
+
+  <!-- Rating -->
+  <div formGroupName="rating" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="rate" class="block text-sm font-medium text-gray-700 mb-1">Rating (0–5)</label>
+      <input
+        id="rate"
+        type="number"
+        step="0.1"
+        min="0"
+        max="5"
+        formControlName="rate"
+        class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+      />
+    </div>
+
+    <div>
+      <label for="count" class="block text-sm font-medium text-gray-700 mb-1">Review Count</label>
+      <input
+        id="count"
+        type="number"
+        min="0"
+        formControlName="count"
+        class="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+      />
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="pt-2 flex justify-end">
+    <button
+      type="submit"
+      class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 transition cursor-pointer"
+    >
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>
