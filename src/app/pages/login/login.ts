@@ -1,6 +1,7 @@
 import { Component, inject} from '@angular/core';
 import { ReactiveFormsModule, NonNullableFormBuilder} from '@angular/forms';
 import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,6 +13,7 @@ export class Login {
 
  private fb = inject(NonNullableFormBuilder);
 private authService = inject(Auth);
+private router = inject(Router);
 
  userForm = this.fb.group({
   username: '',
@@ -26,6 +28,12 @@ private authService = inject(Auth);
   console.log('Admin:', this.authService.isAdmin());
 
    this.userForm.reset();
+
+   if(this.authService.isAdmin()){
+    this.router.navigate(['/admin']);
+   }else{
+    this.router.navigate(['/']);
+   }
 }
 
   ngOnInit(){
