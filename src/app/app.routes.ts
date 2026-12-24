@@ -9,12 +9,13 @@ import { Login } from './pages/login/login';
 import { PublicLayout } from './layout/public-layout/public-layout';
 import { AdminLayout } from './layout/admin-layout/admin-layout';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
-import { authGuard } from './guards/auth-guard';
-import { EditProduct } from './pages/admin/edit-product/edit-product';
-import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
+import { authGuard } from './guards/auth-guard';  
+
 import { UserDashboard } from './pages/user-dashboard/user-dashboard';
 import { adminGuard } from './guards/admin-guard';
 import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+import { Products } from './pages/admin/products/products';
+import { CreateProduct } from './pages/admin/products/create-product/create-product';
 
 export const routes: Routes = [
   {
@@ -41,7 +42,8 @@ export const routes: Routes = [
    canActivateChild: [adminGuard],
    children: [
       {path: '', component: Dashboard},
-      {path: 'edit-product', component: EditProduct, canDeactivate: [unsavedChangesGuard]},
+      {path: 'products', component: Products},
+      {path: 'create-product', component: CreateProduct},
    ]
   },
   { path: '**', component: PageNotFound },
