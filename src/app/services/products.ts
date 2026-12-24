@@ -1,20 +1,18 @@
-import { Injectable, computed, effect, signal} from '@angular/core';
+import { Injectable, computed, effect, inject, signal} from '@angular/core';
 import { httpResource } from '@angular/common/http';
-
+import { HttpClient } from '@angular/common/http';
 
 export interface Product {
-  id: number;
+  id: string,
   title: string;
+  price: number;
   description: string;
   category: string;
-  price: number;
-  discountPercentage: number;
-  rating: number;
-  stock: number;
-  tags: string[];
-  brand: string;
-  thumbnail: string;
-  images: string[];
+  image: string;
+  rating: {
+    rate: number,
+    count: number,
+  };
 }
 export interface ProductResponse {
   products: Product[];
@@ -32,18 +30,21 @@ export interface CartItem extends Product {
 
 export class Products {
 
-  products = httpResource<ProductResponse>(() => "https://dummyjson.com/products");
+  products = httpResource<Product[]>(() => "http://localhost:3000/products");
   
+  private http = inject(HttpClient);
   cartItem = signal<CartItem[]>([]);
   cartCount = computed(() =>
     this.cartItem().reduce((total, item) => total + item.quantity, 0),
   );
 
+
+
   constructor() {
     const savedCart = localStorage.getItem('cart');
     if (savedCart) {
       const savedItems = JSON.parse(savedCart) as CartItem[];
-      const mergedItems = new Map<number, CartItem>();
+      const mergedItems = new Map<string, CartItem>();
 
       for (const item of savedItems) {
         const existing = mergedItems.get(item.id);
@@ -78,6 +79,12 @@ export class Products {
         item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
       );
     });
+  }
+
+  deleteProduct(id: string){
+    this.http.delete(`http://localhost:3000/products/${id}`).subscribe({
+      next: () => this.products.update((product) => (product ?? []).filter((p) => p.id !== id))
+    })
   }
 
 }

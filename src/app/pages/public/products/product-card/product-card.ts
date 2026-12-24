@@ -17,7 +17,7 @@ export class ProductCard {
 
   searchQuery = signal('');
   filteredProducts = computed(() => {
-    const list = this.products.value()?.products ?? [];
+    const list = this.products.value() ?? [];
     const searchText = this.searchQuery().trim().toLowerCase();
     return list.filter((p) => p.title.toLowerCase().includes(searchText));
   });
@@ -26,7 +26,7 @@ export class ProductCard {
     this.productsService.addToCart(product, event);
   }
   
-  goToProductDetail(productId: number){
+  goToProductDetail(productId: string){
     this.router.navigate(['/product-list', productId]);
   }
   
