@@ -1,48 +1,58 @@
-import { Component, inject} from '@angular/core';
-import { ReactiveFormsModule, NonNullableFormBuilder} from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly authService = inject(Auth);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
- private fb = inject(NonNullableFormBuilder);
-private authService = inject(Auth);
-private router = inject(Router);
+  readonly loading = signal(false);
+  readonly errorMessage = signal<string | null>(null);
+  readonly infoMessage = signal<string | null>(
+    this.route.snapshot.queryParamMap.get('message'),
+  );
+  readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
- userForm = this.fb.group({
-  username: '',
-  email: '',
-  password: '',
- })
+  readonly userForm = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+  });
 
-  submitForm() {
+  async submitForm() {
+    if (this.userForm.invalid) {
+      this.userForm.markAllAsTouched();
+      return;
+    }
 
-  this.authService.login();
-   console.log('Logged in:', this.authService.isLoggedIn());
-  console.log('Admin:', this.authService.isAdmin());
+    this.loading.set(true);
+    this.errorMessage.set(null);
 
-   this.userForm.reset();
+    const { email, password } = this.userForm.getRawValue();
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
-   if(this.authService.isAdmin()){
-    this.router.navigate(['/admin']);
-   }else{
-    this.router.navigate(['/']);
-   }
-}
+    try {
+      await this.authService.signIn(email, password);
 
-  ngOnInit(){
-    //get individual value
-    this.userForm.value.username
-    this.userForm.get('email')?.value
-    //get all value
-    this.userForm.value
-    //reset value
-    this.userForm.reset();
+      if (returnUrl && returnUrl !== '/login') {
+        await this.router.navigateByUrl(returnUrl);
+      } else if (this.authService.isAdmin()) {
+        await this.router.navigate(['/admin']);
+      } else {
+        await this.router.navigate(['/']);
+      }
+    } catch (err: any) {
+      this.errorMessage.set(err?.message ?? 'Invalid email or password.');
+    } finally {
+      this.loading.set(false);
+    }
   }
 }

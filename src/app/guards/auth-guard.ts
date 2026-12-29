@@ -1,14 +1,20 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { Auth } from '../services/auth';
+import { Supabase } from '../services/supabase';
 
-export const authGuard: CanActivateFn = () => {
-  const auth = inject(Auth);
+export const authGuard: CanActivateFn = async (_route, state) => {
+  const supabase = inject(Supabase);
   const router = inject(Router);
 
-  if (auth.isLoggedIn()) {
+  const { data: sessionData } = await supabase.client.auth.getSession();
+  if (sessionData.session?.user) {
     return true;
   }
 
-  return router.createUrlTree(['/login']);
+  return router.createUrlTree(['/login'], {
+    queryParams: {
+      returnUrl: state.url,
+      message: 'Please sign in to continue.',
+    },
+  });
 };

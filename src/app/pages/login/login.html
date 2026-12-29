@@ -1,37 +1,38 @@
 <div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-  <form 
+  <form
     [formGroup]="userForm"
-    (ngSubmit)="submitForm()" 
+    (ngSubmit)="submitForm()"
     class="w-full max-w-sm bg-white p-8 rounded-xl shadow-md space-y-5"
   >
     <h2 class="text-2xl font-bold text-gray-800 text-center">Login</h2>
 
-    <!-- Username -->
-    <div class="flex flex-col space-y-1">
-      <label for="username" class="text-sm font-medium text-gray-700">
-        Username
-      </label>
-      <input 
-        id="username"
-        type="text" 
-        formControlName="username"
-        placeholder="Enter your username"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-      >
-    </div>
+    @if (infoMessage()) {
+      <div class="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2 text-sm text-indigo-700">
+        {{ infoMessage() }}
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+        {{ errorMessage() }}
+      </div>
+    }
 
     <!-- Email -->
     <div class="flex flex-col space-y-1">
       <label for="email" class="text-sm font-medium text-gray-700">
         Email
       </label>
-      <input 
+      <input
         id="email"
-        type="email" 
+        type="email"
         formControlName="email"
         placeholder="you@example.com"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-      >
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+      />
+      @if (userForm.controls.email.touched && userForm.controls.email.invalid) {
+        <p class="text-xs text-red-600">Enter a valid email address.</p>
+      }
     </div>
 
     <!-- Password -->
@@ -39,21 +40,36 @@
       <label for="password" class="text-sm font-medium text-gray-700">
         Password
       </label>
-      <input 
+      <input
         id="password"
-        type="password" 
+        type="password"
         formControlName="password"
         placeholder="••••••••"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-      >
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+      />
+      @if (userForm.controls.password.touched && userForm.controls.password.invalid) {
+        <p class="text-xs text-red-600">Password must be at least 6 characters.</p>
+      }
     </div>
 
     <!-- Submit Button -->
-    <button 
-      type="submit" 
-      class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition duration-200 cursor-pointer"
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium py-2.5 rounded-lg transition duration-200 cursor-pointer"
     >
-      Login
+      {{ loading() ? 'Signing in...' : 'Login' }}
     </button>
+
+    <p class="text-center text-sm text-gray-600">
+      Don't have an account?
+      <a
+        routerLink="/register"
+        [queryParams]="returnUrl ? { returnUrl } : null"
+        class="font-semibold text-indigo-600 hover:underline"
+      >
+        Sign up
+      </a>
+    </p>
   </form>
 </div>
