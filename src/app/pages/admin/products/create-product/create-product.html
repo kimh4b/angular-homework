@@ -1,1 +1,4 @@
-<app-product-form submitLabel="Save Changes" />
+<app-product-form
+  [productId]="productId"
+  [submitLabel]="productId ? 'Update Product' : 'Create Product'"
+/>

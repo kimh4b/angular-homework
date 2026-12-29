@@ -12,8 +12,8 @@ export class AdminLayout {
   auth = inject(Auth);
   private router = inject(Router);
 
-  logout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+  async logout() {
+    await this.auth.signOut();
+    await this.router.navigate(['/login']);
   }
 }
