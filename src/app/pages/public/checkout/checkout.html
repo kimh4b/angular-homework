@@ -1,0 +1,202 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  @if (completedOrder(); as order) {
+    <!-- Order Confirmation -->
+    <div class="max-w-xl mx-auto rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200 text-center space-y-5">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700 text-2xl font-bold">
+        ✓
+      </div>
+      <h1 class="text-2xl font-bold text-gray-900">Order Confirmed!</h1>
+      <p class="text-sm text-gray-600">
+        Thank you for your order. Please prepare cash upon delivery.
+      </p>
+
+      <div class="rounded-xl bg-gray-50 p-4 text-left text-sm space-y-2 border border-gray-200">
+        <div class="flex justify-between">
+          <span class="text-gray-500">Order ID</span>
+          <span class="font-mono font-medium text-gray-900">{{ order.id }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Payment Method</span>
+          <span class="font-semibold text-gray-900 uppercase">{{ order.payment_method }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Status</span>
+          <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 capitalize">
+            {{ order.status }}
+          </span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Phone</span>
+          <span class="font-medium text-gray-900">{{ order.phone }}</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-gray-500 shrink-0">Shipping Address</span>
+          <span class="font-medium text-gray-900 text-right">{{ order.shipping_address }}</span>
+        </div>
+        <div class="pt-2 border-t border-gray-200 flex justify-between text-base font-bold text-gray-900">
+          <span>Total Amount</span>
+          <span>{{ order.total_amount | currency }}</span>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <a
+          routerLink="/product-list"
+          class="inline-block rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+        >
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+  } @else {
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900">Checkout</h1>
+      <p class="text-sm text-gray-500 mt-1">
+        Enter your delivery details and complete your order with Cash.
+      </p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (cartService.items().length === 0) {
+      <div class="rounded-xl bg-white p-10 text-center shadow-xs ring-1 ring-gray-200 space-y-4">
+        <p class="text-base font-medium text-gray-700">Your shopping cart is empty.</p>
+        <a
+          routerLink="/product-list"
+          class="inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+        >
+          Browse Products
+        </a>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Delivery & Payment Form -->
+        <form
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+          class="lg:col-span-7 rounded-xl bg-white p-6 shadow-xs ring-1 ring-gray-200 space-y-5"
+        >
+          <h2 class="text-lg font-semibold text-gray-900">Delivery Information</h2>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+              Phone Number
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="e.g. +855 12 345 678"
+              class="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+            />
+            @if (form.controls.phone.touched && form.controls.phone.invalid) {
+              <p class="mt-1 text-xs text-red-600">Please enter a valid phone number.</p>
+            }
+          </div>
+
+          <div>
+            <label for="shipping_address" class="block text-sm font-medium text-gray-700 mb-1">
+              Shipping Address
+            </label>
+            <textarea
+              id="shipping_address"
+              rows="3"
+              formControlName="shipping_address"
+              placeholder="Street, district, city..."
+              class="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+            ></textarea>
+            @if (form.controls.shipping_address.touched && form.controls.shipping_address.invalid) {
+              <p class="mt-1 text-xs text-red-600">
+                Please enter your shipping address (at least 5 characters).
+              </p>
+            }
+          </div>
+
+          <!-- Payment Method (Cash) -->
+          <div class="pt-2">
+            <h2 class="text-lg font-semibold text-gray-900 mb-3">Payment Method</h2>
+            <div class="flex items-center justify-between rounded-xl border-2 border-indigo-600 bg-indigo-50/50 p-4">
+              <div class="flex items-center gap-3">
+                <input
+                  id="payment_cash"
+                  type="radio"
+                  checked
+                  readonly
+                  class="h-4 w-4 text-indigo-600 focus:ring-indigo-600"
+                />
+                <label for="payment_cash" class="cursor-pointer">
+                  <span class="block text-sm font-semibold text-gray-900">Cash on Delivery</span>
+                  <span class="block text-xs text-gray-600">
+                    Pay with cash when your order arrives.
+                  </span>
+                </label>
+              </div>
+              <span class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                Cash
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button
+              type="submit"
+              [disabled]="loading()"
+              class="w-full rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 transition cursor-pointer"
+            >
+              {{ loading() ? 'Placing Order...' : 'Place Order (Cash)' }}
+            </button>
+          </div>
+        </form>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-5 rounded-xl bg-white p-6 shadow-xs ring-1 ring-gray-200 space-y-4">
+          <h2 class="text-lg font-semibold text-gray-900">Order Summary</h2>
+
+          <div class="divide-y divide-gray-100">
+            @for (item of cartService.items(); track item.id) {
+              <div class="flex items-center gap-3 py-3 first:pt-0">
+                <div class="h-14 w-14 shrink-0 rounded-lg border border-gray-200 bg-gray-50 p-1 flex items-center justify-center">
+                  @if (item.products?.image_url) {
+                    <img
+                      [src]="item.products?.image_url"
+                      [alt]="item.products?.name"
+                      class="h-full w-full object-contain"
+                    />
+                  } @else {
+                    <span class="text-xs text-gray-400">N/A</span>
+                  }
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">
+                    {{ item.products?.name ?? 'Product' }}
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    Qty: {{ item.quantity }} &times; {{ (item.products?.price ?? 0) | currency }}
+                  </p>
+                </div>
+                <p class="text-sm font-semibold text-gray-900">
+                  {{ (item.products?.price ?? 0) * item.quantity | currency }}
+                </p>
+              </div>
+            }
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between text-gray-600">
+              <span>Payment Method</span>
+              <span class="font-medium text-gray-900">Cash</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-gray-900 pt-1">
+              <span>Total</span>
+              <span>{{ cartService.totalPrice() | currency }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

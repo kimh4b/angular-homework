@@ -1,43 +1,60 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { LucideShoppingBag } from '@lucide/angular';
 import { Router, RouterLink } from '@angular/router';
-import { Products } from '../../services/products';
+import { CartService } from '../../services/cart';
+import { Auth } from '../../services/auth';
+
 @Component({
   selector: 'app-navbar',
-  imports: [LucideShoppingBag, RouterLink],
+  imports: [LucideShoppingBag, RouterLink, CurrencyPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
+  readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
+  readonly auth = inject(Auth);
 
-  private productService = inject(Products);
-  private router = inject(Router);
   isSideBarOpen = signal(false);
-  cartItem = this.productService.cartItem;
-  cartCount = computed(() =>
-    this.cartItem().reduce((total, item) => total + item.quantity, 0),
-  );
+  cartItem = this.cartService.items;
+  cartCount = this.cartService.cartCount;
+  totalPrice = this.cartService.totalPrice;
 
-  totalPrice = computed(() =>
-    this.cartItem().reduce((sum, item) => sum + item.price * item.quantity, 0),
-  );
-
-  toggleSideBar(){
-    if(this.isSideBarOpen() == false){
-      this.isSideBarOpen.set(true);
-    }else{
-      this.isSideBarOpen.set(false);
-    }
+  toggleSideBar() {
+    this.isSideBarOpen.update((open) => !open);
   }
 
-  goToLogin(){
+  goToLogin() {
+    this.isSideBarOpen.set(false);
     this.router.navigate(['/login']);
   }
 
+  goToRegister() {
+    this.isSideBarOpen.set(false);
+    this.router.navigate(['/register']);
+  }
 
+  goToCheckout() {
+    this.isSideBarOpen.set(false);
+    this.router.navigate(['/checkout']);
+  }
 
+  async increment(cartItemId: string, currentQty: number) {
+    await this.cartService.updateQuantity(cartItemId, currentQty + 1);
+  }
 
+  async decrement(cartItemId: string, currentQty: number) {
+    await this.cartService.updateQuantity(cartItemId, currentQty - 1);
+  }
 
-  
+  async remove(cartItemId: string) {
+    await this.cartService.removeItem(cartItemId);
+  }
 
+  async logout() {
+    await this.auth.signOut();
+    this.isSideBarOpen.set(false);
+    await this.router.navigate(['/']);
+  }
 }

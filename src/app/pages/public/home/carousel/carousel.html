@@ -8,20 +8,46 @@
       [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'"
     >
       @for (slide of slides; track slide.src) {
-        <div class="w-full flex-shrink-0">
+        <div class="relative w-full flex-shrink-0">
           <img
             [src]="slide.src"
             [alt]="slide.alt"
-            class="w-full h-64 sm:h-80 object-cover"
+            class="w-full h-64 sm:h-80 md:h-96 object-cover"
           />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent flex items-center"
+          >
+            <div class="px-10 sm:px-14 max-w-xl text-white space-y-3">
+              <span
+                class="inline-block rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold tracking-wider uppercase"
+              >
+                {{ slide.badge }}
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+                {{ slide.title }}
+              </h2>
+              <p class="text-sm sm:text-base text-gray-200">
+                {{ slide.subtitle }}
+              </p>
+              <div class="pt-1">
+                <a
+                  [routerLink]="slide.ctaLink"
+                  class="inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100 transition"
+                >
+                  {{ slide.ctaText }}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       }
     </div>
 
     <!-- Previous Button -->
     <button
+      type="button"
       (click)="moveSlide(-1)"
-      class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition"
+      class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition cursor-pointer"
       aria-label="Previous slide"
     >
       &#10094;
@@ -29,8 +55,9 @@
 
     <!-- Next Button -->
     <button
+      type="button"
       (click)="moveSlide(1)"
-      class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition"
+      class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white p-2 rounded-full transition cursor-pointer"
       aria-label="Next slide"
     >
       &#10095;
@@ -40,8 +67,9 @@
     <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
       @for (slide of slides; track slide.src; let i = $index) {
         <button
+          type="button"
           (click)="goToSlide(i)"
-          class="w-2.5 h-2.5 rounded-full transition"
+          class="w-2.5 h-2.5 rounded-full transition cursor-pointer"
           [class]="currentIndex() === i ? 'bg-white' : 'bg-white/50'"
           [attr.aria-label]="'Go to slide ' + (i + 1)"
         ></button>
